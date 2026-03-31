@@ -1,0 +1,14 @@
+
+function App() {
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-8">
+      <h1 className="text-2xl font-semibold text-gray-800">
+        AI Visibility Tracker
+      </h1>
+      <p className="text-gray-500 mt-1">Step 1 — scaffold works ✓</p>
+    </div>
+  )
+}
+
+export default App
