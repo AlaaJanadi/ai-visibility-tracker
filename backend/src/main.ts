@@ -12,24 +12,5 @@ async function bootstrap() {
 
   await app.listen(process.env.PORT ?? 3000);
   console.log('backend running on http://localhost:3000');
-  const ai = app.get(AIService);
-  const result = await ai.runScan({
-    brand: 'Samsung',
-    category: 'TV',
-  });
-  console.log(
-    '\n-------- Scan Results ----------------------------------------',
-  );
-  for (const r of result) {
-    console.log(
-      `[${r.engine}] ${r.template.id}` +
-        ` | mentioned: ${r.parsed.mentioned}` +
-        ` | score: ${r.parsed.visibilityScore}` +
-        ` | sentiment: ${r.parsed.sentiment}`,
-    );
-  }
-  console.log(
-    '------------------------------------------------------------------\n',
-  );
 }
 bootstrap();
