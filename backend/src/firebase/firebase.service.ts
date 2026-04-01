@@ -5,7 +5,7 @@ import * as path from 'path';
 
 @Injectable()
 export class FirebaseService implements OnModuleInit {
-  private readonly looger = new Logger(FirebaseService.name);
+  private readonly logger = new Logger(FirebaseService.name);
   private db: Firestore;
 
   onModuleInit() {
@@ -17,15 +17,15 @@ export class FirebaseService implements OnModuleInit {
       });
     }
     this.db = admin.firestore();
-    this.looger.log('Firestore connected');
-  }
-
-  brands() {
-    return this.db.collection('brands');
+    this.logger.log('Firestore connected');
   }
 
   getDb() {
     return this.db;
+  }
+
+  brands() {
+    return this.db.collection('brands');
   }
 
   scans(brandId: string) {

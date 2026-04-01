@@ -89,14 +89,14 @@ export class ScansService {
     const mentionRate = Math.round((mentioned.length / results.length) * 100);
 
     return {
-        scan: {id: scanId, ...scanDoc.data()},
-        results,
-        status: {
-            total: results.length,
-            mentioned: mentioned.length,
-            mentionRate,
-            avgScore,
-        },
+      scan: { id: scanId, ...scanDoc.data() },
+      results,
+      stats: {
+        total: results.length,
+        mentioned: mentioned.length,
+        mentionRate,
+        avgScore,
+      },
     };
   }
 
