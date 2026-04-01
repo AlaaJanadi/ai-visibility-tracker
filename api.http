@@ -7,8 +7,14 @@ Content-Type: application/json
 
 {
     "brand": "Samsung",
-    "category": "home TV"
+    "category": "home tv"
 }
 
 ### get scan
 GET {{baseUrl}}/scans/{{brandId}}/{{scanId}}
+
+### get all brands 
+GET {{baseUrl}}/analytics/brands
+
+### get analytics for a brand
+GET {{baseUrl}}/analytics?brand=Samsung

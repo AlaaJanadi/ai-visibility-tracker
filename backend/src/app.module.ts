@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { FirebaseModule } from './firebase/firebase.module';
 import { AIModule } from './ai/ai.module';
 import { ScansModule } from './scans/scans.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -10,6 +11,7 @@ import { ScansModule } from './scans/scans.module';
     FirebaseModule,
     AIModule,
     ScansModule,
+    AnalyticsModule,
   ],
 })
 export class AppModule {}
