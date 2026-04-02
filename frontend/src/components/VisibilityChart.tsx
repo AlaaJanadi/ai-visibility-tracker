@@ -4,6 +4,7 @@ import {
     Tooltip, ResponsiveContainer, ReferenceLine,
 } from 'recharts';
 import type { TimelinePoint } from '../api/client';
+import { TrendingUp } from 'lucide-react';
 
 interface Props {
     timeline: TimelinePoint[];
@@ -40,7 +41,10 @@ export function VisibilityChart({ timeline }: Props) {
         <div className="bg-white rounded-xl border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h3 className="text-sm font-medium text-gray-700">Visibility over time</h3>
+                    <h3 className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+                        <TrendingUp className="w-4 h-4 text-blue-500" />
+                        Visibility over time
+                    </h3>
                     <p className="text-xs text-gray-400 mt-0.5">Average score per scan</p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-gray-400">

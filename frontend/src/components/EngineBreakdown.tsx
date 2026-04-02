@@ -3,40 +3,44 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Cell,
 } from 'recharts';
+import { BarChart3 } from 'lucide-react';
 
 interface Props {
   byEngine: Record<string, {
-    avgScore:    number;
+    avgScore: number;
     mentionRate: number;
-    totalCalls:  number;
+    totalCalls: number;
   }>;
 }
 
 const ENGINE_LABEL: Record<string, string> = {
-  'chatgpt-style':    'ChatGPT',
-  'gemini-style':     'Gemini',
+  'chatgpt-style': 'ChatGPT',
+  'gemini-style': 'Gemini',
   'perplexity-style': 'Perplexity',
 };
 
 const ENGINE_COLOR: Record<string, string> = {
-  'chatgpt-style':    '#10a37f',  // ChatGPT green
-  'gemini-style':     '#4285f4',  // Google blue
+  'chatgpt-style': '#10a37f',  // ChatGPT green
+  'gemini-style': '#4285f4',  // Google blue
   'perplexity-style': '#6366f1',  // Perplexity purple
 };
 
 export function EngineBreakdown({ byEngine }: Props) {
   const data = Object.entries(byEngine).map(([engine, stats]) => ({
     engine,
-    name:        ENGINE_LABEL[engine] ?? engine,
-    score:       stats.avgScore,
+    name: ENGINE_LABEL[engine] ?? engine,
+    score: stats.avgScore,
     mentionRate: stats.mentionRate,
-    color:       ENGINE_COLOR[engine] ?? '#6b7280',
+    color: ENGINE_COLOR[engine] ?? '#6b7280',
   }));
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6">
       <div className="mb-6">
-        <h3 className="text-sm font-medium text-gray-700">Score by engine</h3>
+        <h3 className="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+          <BarChart3 className="w-4 h-4 text-indigo-500" />
+          Score by engine
+        </h3>
         <p className="text-xs text-gray-400 mt-0.5">
           Average visibility score per AI engine
         </p>

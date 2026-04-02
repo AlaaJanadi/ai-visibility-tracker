@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../api/client";
+import { Loader2, Radar } from 'lucide-react';
 
 interface Props {
     onScanComplete: (brandId: string, scanId: string) => void;
@@ -57,7 +58,9 @@ export function ScanForm({ onScanComplete }: Props) {
                      text-white text-sm font-medium rounded-lg py-2.5
                      transition-colors duration-150"
                 >
-                    {loading ? 'Scanning... (~20s)' : 'Run scan'}
+                    {loading ? <div className="flex flex-row justify-center gap-2 items-center"><Loader2
+                        className="h-5 w-5 animate-spin"
+                    /><span>Scanning (~20s)</span></div> : <span className="flex items-center justify-center gap-2"><Radar className="w-4 h-4" /> Run scan</span>}
                 </button>
 
                 {error && (

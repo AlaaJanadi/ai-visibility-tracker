@@ -1,4 +1,5 @@
 import type { ScanResult } from "../api/client";
+import { Check, Minus } from 'lucide-react';
 
 
 interface Props {
@@ -24,6 +25,7 @@ const SENTIMENT_COLOR: Record<string, string> = {
 }
 
 export function ResultTable({ results, stats }: Props) {
+    if (!results || !stats) return null;
     return (
         <div className="bg-white rounded-xl border border-gray-200 p-6 w-full">
 
@@ -69,8 +71,8 @@ export function ResultTable({ results, stats }: Props) {
                                 </td>
                                 <td className="py-2.5 pr-4 text-center">
                                     {r.mentioned
-                                        ? <span className="text-green-500">✓</span>
-                                        : <span className="text-gray-300">–</span>
+                                        ? <Check className="w-4 h-4 text-green-500 mx-auto" />
+                                        : <Minus className="w-4 h-4 text-gray-300 mx-auto" />
                                     }
                                 </td>
                                 <td className="py-2.5 pr-4 text-center text-gray-500">

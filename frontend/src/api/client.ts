@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const http = axios.create({
-  baseURL: "http://localhost:3000/api",
+  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api',
   headers: { "Content-Type": "application/json" },
 });
 
@@ -63,11 +63,10 @@ export interface Brand {
 }
 
 export interface ScanResponse {
-    scanId: string;
-    brandId: string;
-    resultCount: number;
+  scanId: string;
+  brandId: string;
+  resultCount: number;
 }
-
 
 // api calls
 
