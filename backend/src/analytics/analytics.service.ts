@@ -42,8 +42,8 @@ export class AnalyticsService {
       scansSnap.docs.map(async (scanDoc) => {
         const scanId = scanDoc.id;
         const scan = scanDoc.data();
-        const resutlsSanp = await this.firebase.results(brandId, scanId).get();
-        const results = resutlsSanp.docs.map((d) => d.data());
+        const resultsSnap = await this.firebase.results(brandId, scanId).get();
+        const results = resultsSnap.docs.map((d) => d.data());
         return { scanId, scan, results };
       }),
     );

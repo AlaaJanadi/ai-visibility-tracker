@@ -88,7 +88,7 @@ export function detectSentiment(response: string, brand: string): Sentiment {
   return 'neutral';
 }
 
-export function caclVisibilityScore(
+export function calcVisibilityScore(
   mentioned: boolean,
   position: number | null,
   sentiment: Sentiment,
@@ -115,7 +115,7 @@ export function parseResponse(response: string, brand: string): ParsedResult {
   const mentioned = detectMention(response, brand);
   const position = mentioned ? detectPosition(response, brand) : null;
   const sentiment = mentioned ? detectSentiment(response, brand) : 'neutral';
-  const visibilityScore = caclVisibilityScore(mentioned, position, sentiment);
+  const visibilityScore = calcVisibilityScore(mentioned, position, sentiment);
 
   return { mentioned, position, sentiment, visibilityScore };
 }

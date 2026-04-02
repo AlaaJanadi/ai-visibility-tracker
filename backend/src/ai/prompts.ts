@@ -24,7 +24,7 @@ export interface PromptTemplate {
   text: string;
 }
 
-export const SEARCH_PROPMTS: PromptTemplate[] = [
+export const SEARCH_PROMPTS: PromptTemplate[] = [
   {
     id: 'best_in_category',
     category: 'recommendation',

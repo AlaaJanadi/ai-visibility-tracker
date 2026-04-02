@@ -3,7 +3,7 @@ import {
   buildPrompt,
   ENGINE_PERSONAS,
   PromptTemplate,
-  SEARCH_PROPMTS,
+  SEARCH_PROMPTS,
 } from './prompts';
 import { ParsedResult, parseResponse } from './parser';
 import { Injectable, Logger } from '@nestjs/common';
@@ -36,7 +36,7 @@ export class AIService {
 
   constructor(private config: ConfigService) {
     this.claude = new Anthropic({
-      apiKey: this.config.get<string>('ANTHROPIC_API_KE'),
+      apiKey: this.config.get<string>('ANTHROPIC_API_KEY'),
     });
     this.openrouter = new OpenAI({
       baseURL: 'https://openrouter.ai/api/v1',
@@ -129,7 +129,7 @@ export class AIService {
 
   async runScan(input: ScanInput): Promise<RawResult[]> {
     const engines = Object.keys(ENGINE_PERSONAS) as Engine[];
-    const tasks = SEARCH_PROPMTS.flatMap((template) =>
+    const tasks = SEARCH_PROMPTS.flatMap((template) =>
       engines.map(
         (engine) => () =>
           this.runSingle(template, engine, input.brand, input.category),

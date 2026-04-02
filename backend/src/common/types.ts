@@ -1,6 +1,6 @@
 import { firestore } from 'firebase-admin';
 
-export type ScanStatus = 'pinding' | 'running' | 'done' | 'failed';
+export type ScanStatus = 'pending' | 'running' | 'done' | 'failed';
 export type Sentiment = 'positive' | 'neutral' | 'negative';
 export type Engine = 'chatgpt-style' | 'gemini-style' | 'perplexity-style';
 
