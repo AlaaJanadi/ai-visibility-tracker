@@ -62,7 +62,7 @@ export interface Brand {
   createdAt: string;
 }
 
-export interface ScanResponse {
+export interface CreateScanResponse {
   scanId: string;
   brandId: string;
   resultCount: number;
@@ -72,12 +72,12 @@ export interface ScanResponse {
 
 export const api = {
   createScan: async (brand: string, category: string) => {
-    const res = await http.post<ScanResponse>("/scans", { brand, category });
+    const res = await http.post<CreateScanResponse>("/scans", { brand, category });
     return res.data;
   },
 
-  getScan: async (barndId: string, scanId: string) => {
-    const res = await http.get<ScanResponse>(`/scans/${barndId}/${scanId}`);
+  getScan: async (brandId: string, scanId: string) => {
+    const res = await http.get<ScanResponse>(`/scans/${brandId}/${scanId}`);
     return res.data;
   },
 
