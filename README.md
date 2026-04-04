@@ -70,7 +70,7 @@ Firestore
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-visibility-tracker
+git clone https://github.com/AlaaJanadi/ai-visibility-tracker
 cd ai-visibility-tracker
 
 npm install --workspace=backend
